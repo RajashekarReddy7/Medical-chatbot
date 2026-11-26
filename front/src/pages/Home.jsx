@@ -48,7 +48,7 @@ export default function Home() {
             <p>{t("home.text")}</p>
             <div className="hero-cta">
               <button className="btn btn-primary btn-lg" onClick={start}>
-                {t("home.cta")} <ArrowRight size={18} className="flip-rtl" />
+                {t("home.cta")} <ArrowRight size={18} />
               </button>
             </div>
             <ul className="hero-points">

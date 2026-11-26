@@ -47,7 +47,7 @@ export default function SummaryView() {
       <header className="sv-header">
         <div className="sv-container sv-header-inner">
           <button className="btn btn-ghost" onClick={() => navigate("/chat")}>
-            <ArrowLeft size={17} className="flip-rtl" /> {t("sv.backChat")}
+            <ArrowLeft size={17} /> {t("sv.backChat")}
           </button>
           <Brand />
           <div className="sv-actions">

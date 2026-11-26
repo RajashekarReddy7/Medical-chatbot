@@ -72,7 +72,7 @@ export default function Login() {
       <main className="auth-panel">
         <div className="auth-top">
           <button className="btn btn-ghost" onClick={() => navigate("/home")}>
-            <ArrowLeft size={16} className="flip-rtl" /> {t("back")}
+            <ArrowLeft size={16} /> {t("back")}
           </button>
           <div className="auth-tools">
             <LanguageSwitcher />

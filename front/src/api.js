@@ -74,13 +74,10 @@ const CONDITIONS = [
 ];
 
 
-/* Map common non-English symptom words to the English keywords above, so the demo works in every UI language. */
+/* Map common non-English symptom words to the English keywords above, so the demo works in English, Hindi and Telugu. */
 const NORMALIZE = {
-  "dolor de pecho": "chest pain", "fiebre": "fever", "dolor de cabeza": "headache", "tos": "cough", "dolor de garganta": "sore throat", "mareo": "dizzy", "cansad": "tired", "dolor de espalda": "back pain", "espalda": "back pain", "náuseas": "nausea", "falta de aire": "shortness of breath",
-  "douleur thoracique": "chest pain", "fièvre": "fever", "mal de tête": "headache", "toux": "cough", "mal à la gorge": "sore throat", "étourdi": "dizzy", "fatigu": "tired", "mal au dos": "back pain", "bas du dos": "back pain", "nausée": "nausea", "essoufflement": "shortness of breath",
   "सीने में दर्द": "chest pain", "बुखार": "fever", "सिरदर्द": "headache", "खांसी": "cough", "गला": "sore throat", "चक्कर": "dizzy", "थकान": "tired", "पीठ": "back pain", "मतली": "nausea", "सांस": "shortness of breath",
   "ఛాతీ నొప్పి": "chest pain", "జ్వరం": "fever", "తలనొప్పి": "headache", "దగ్గు": "cough", "గొంతు": "sore throat", "తల తిరు": "dizzy", "అలసట": "tired", "నడుము": "back pain", "వికారం": "nausea", "ఊపిరి": "shortness of breath",
-  "ألم في الصدر": "chest pain", "حمى": "fever", "صداع": "headache", "سعال": "cough", "الحلق": "sore throat", "دوار": "dizzy", "تعب": "tired", "الظهر": "back pain", "غثيان": "nausea", "ضيق في التنفس": "shortness of breath",
 };
 const normalize = (text) => Object.entries(NORMALIZE).reduce((acc, [k, v]) => acc.split(k).join(` ${v} `), text.toLowerCase());
 const has = (text, list) => list.some((k) => text.includes(k));

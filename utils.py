@@ -8,8 +8,7 @@ MODEL_NAME = os.getenv("MODEL_NAME", "mistral:latest")
 APP_PORT = int(os.getenv("APP_PORT", 8000))
 
 LANGUAGES = {
-    "en": "English", "hi": "Hindi", "te": "Telugu", "ta": "Tamil", "es": "Spanish",
-    "fr": "French", "de": "German", "ar": "Arabic", "zh": "Chinese (Simplified)",
+    "en": "English", "hi": "Hindi", "te": "Telugu",
 }
 
 def language_name(code):
