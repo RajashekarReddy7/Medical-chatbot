@@ -26,7 +26,7 @@ patient input -> symptom extractor -> triage engine -> doctor agent (proposed ad
 
 Key safety behaviour (all covered by tests):
 
-* **Emergencies are decided by explicit rules first** (the existing `triage_engine.py` red flags and vital-sign thresholds, plus a few extra phrases in `rag/safety.py`). They don't depend on retrieval or the LLM, and an upstream *Emergency* triage can never be lowered.
+* **Emergencies are decided by explicit rules first** (the existing `app/triage/triage_engine.py` red flags and vital-sign thresholds, plus a few extra phrases in `rag/safety.py`). They don't depend on retrieval or the LLM, and an upstream *Emergency* triage can never be lowered.
 * **Citations are real.** The LLM only *picks passage ids* (E1, E2…). Page, section, URL and quote come from the retrieved chunk. An unknown id, or a quote that isn't verbatim in the passage, is rejected and listed in `citation_issues`.
 * **`supported` and `potential_conflict` both need a valid citation**, otherwise the result falls back to `insufficient_evidence`.
 * **Drug names and doses must literally appear in the cited text** to count as supported, and so must any long word the knowledge base has never seen (e.g. a drug it doesn't cover).
@@ -50,7 +50,7 @@ rag/safety.py         emergency escalation and per-recommendation checks
 rag/verifier.py       the engine that ties it together; returns VerificationResult
 rag/models.py         Pydantic models (request, response, LLM output)
 rag/config.py         every setting, from environment variables (.env.example)
-scripts/              download_guidelines, ingest_guidelines, evaluate_rag
+scripts/              download_guidelines, ingest_guidelines, evaluate_rag (report goes to reports/), demo_rag
 medical_guidelines/   sources.json (provenance) and pdfs/ (downloaded, not in git)
 tests/                66 tests with synthetic data
 ```
@@ -106,7 +106,7 @@ It prints a report (indexed / unchanged / skipped duplicate / excluded / failed,
 ### 6. Run the API
 
 ```bash
-uvicorn main:app --reload --port 8000
+uvicorn app.main:app --reload --port 8000
 ```
 
 New endpoints (both need a login token like your other `/api` endpoints):

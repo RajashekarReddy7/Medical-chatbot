@@ -1,3 +1,7 @@
+"""Manual smoke check: is Ollama running and does the model answer?
+
+    python -m scripts.check_ollama
+"""
 import requests, json
 
 url = "http://localhost:11434/api/generate"

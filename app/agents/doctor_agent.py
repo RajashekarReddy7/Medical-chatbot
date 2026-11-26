@@ -62,7 +62,7 @@
 #     return reply, end_convo
 # doctor_agent.py
 import requests
-from utils import OLLAMA_URL, MODEL_NAME
+from app.utils import OLLAMA_URL, MODEL_NAME
 import json
 import re
 

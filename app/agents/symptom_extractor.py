@@ -1,6 +1,6 @@
 # symptom_extractor.py
 import requests, json
-from utils import OLLAMA_URL, MODEL_NAME
+from app.utils import OLLAMA_URL, MODEL_NAME
 
 EXTRACTION_INSTRUCTION = """
 Extract these fields from the conversation and return ONLY JSON:

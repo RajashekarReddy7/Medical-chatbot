@@ -3,7 +3,7 @@
 The rules are deliberately simple and conservative (they err towards escalation). They are a starting
 set for a student prototype; any real deployment needs them reviewed and extended by clinicians.
 
-Reused, not re-invented: the red-flag keywords and vital-sign thresholds live in `triage_engine.py`
+Reused, not re-invented: the red-flag keywords and vital-sign thresholds live in `app/triage/triage_engine.py`
 and are called from here. The RAG verifier can only keep or raise urgency; it can never lower it.
 """
 from __future__ import annotations
@@ -12,7 +12,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Optional
 
-from triage_engine import RED_FLAG_KEYWORDS, evaluate_triage
+from app.triage.triage_engine import RED_FLAG_KEYWORDS, evaluate_triage
 
 from .models import PatientContext
 from .text_utils import critical_terms

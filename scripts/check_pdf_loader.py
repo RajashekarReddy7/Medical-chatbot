@@ -1,6 +1,13 @@
+"""Manual smoke check: can a PDF be opened and its first pages read?
+
+    python -m scripts.check_pdf_loader      (needs `pip install pdfplumber`, which is not in requirements.txt)
+"""
+from pathlib import Path
+
 import pdfplumber
 
-pdf_path = "data/The-Gale-Encyclopedia-of-Medicine-3rd-Edition-staibabussalamsula.ac_.id_.pdf"  # Replace with your PDF file
+ROOT = Path(__file__).resolve().parent.parent
+pdf_path = ROOT / "data" / "The-Gale-Encyclopedia-of-Medicine-3rd-Edition-staibabussalamsula.ac_.id_.pdf"  # Replace with your PDF file
 
 try:
     with pdfplumber.open(pdf_path) as pdf:

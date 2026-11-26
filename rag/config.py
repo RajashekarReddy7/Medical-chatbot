@@ -2,7 +2,7 @@
 
 Every value can be overridden with an environment variable (see `.env.example`).
 Existing project settings are reused where they exist: `OLLAMA_URL` / `MODEL_NAME`
-from `utils.py` are accepted as fallbacks for `OLLAMA_BASE_URL` / `OLLAMA_MODEL`.
+from `app/utils.py` are accepted as fallbacks for `OLLAMA_BASE_URL` / `OLLAMA_MODEL`.
 """
 from __future__ import annotations
 

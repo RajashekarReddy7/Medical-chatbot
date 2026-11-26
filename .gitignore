@@ -34,8 +34,9 @@ venv312/
 # RAG: local index and publisher-copyrighted PDFs are rebuilt/downloaded, not committed
 chroma_db/
 medical_guidelines/pdfs/*.pdf
-rag_eval_report.json
+
+# Generated evaluation reports (python -m scripts.evaluate_rag)
+reports/
 
 # Local tooling
 .claude/
-rag_eval_real.json

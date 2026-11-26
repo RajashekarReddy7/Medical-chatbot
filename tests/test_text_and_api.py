@@ -63,7 +63,7 @@ def test_pregnancy_status_requested_for_drug_advice_to_women_of_childbearing_age
 # ----------------------------------------------------------------------------- API
 @pytest.fixture()
 def client(retriever, monkeypatch):
-    import main
+    from app import main
     import rag.verifier as rv
     monkeypatch.setattr(rv, "_instance", verifier_with(retriever, heuristic=True))
     main.app.dependency_overrides[main.get_current_user] = lambda: {"email": "tester@example.test"}
@@ -88,7 +88,7 @@ def test_verify_endpoint_validates_input(client):
 
 
 def test_verify_endpoint_requires_login():
-    import main
+    from app import main
     main.app.dependency_overrides.clear()
     r = TestClient(main.app).post("/api/verify-guideline", json={"patient_context": {}, "recommendations": ["x"]})
     assert r.status_code == 401
@@ -112,6 +112,6 @@ def test_status_endpoint_lists_documents(client):
 
 
 def test_existing_triage_verify_function_still_works():
-    from guideline_verifier import verify
+    from app.triage.guideline_verifier import verify
     assert verify({"level": "Routine", "reason": "x"}, []) == {"level": "Routine", "reason": "x"}
     assert verify({"level": "Routine", "reason": "x"}, ["appendicitis"])["level"] == "Emergency"

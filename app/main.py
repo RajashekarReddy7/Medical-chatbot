@@ -1,5 +1,6 @@
 import os, json, time, random, requests
 from datetime import datetime, timedelta
+from pathlib import Path
 from fastapi import FastAPI, Depends, HTTPException, status
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
@@ -13,12 +14,14 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 
 # Import AI + utility modules
-from doctor_agent import doctor_reply
-from symptom_extractor import extract_structured
-from triage_engine import evaluate_triage
-from guideline_verifier import verify
-from utils import log_session, language_name
+from app.agents.doctor_agent import doctor_reply
+from app.agents.symptom_extractor import extract_structured
+from app.triage.triage_engine import evaluate_triage
+from app.triage.guideline_verifier import verify
+from app.utils import log_session, language_name
 from rag.models import VerifyRequest
+
+STATIC_DIR = Path(__file__).resolve().parent / "static"  # legacy HTML UI, independent of the cwd
 
 # ----------------------------------------
 # FastAPI Setup
@@ -34,7 +37,7 @@ app.add_middleware(
 )
 
 load_dotenv()
-app.mount("/static", StaticFiles(directory="static"), name="static")
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 SESSIONS = {}
 message_logs = []
@@ -118,11 +121,11 @@ async def login(form_data: OAuth2PasswordRequestForm = Depends()):
 # ----------------------------------------
 @app.get("/")
 def serve_home():
-    return FileResponse(os.path.join("static", "login.html"))
+    return FileResponse(STATIC_DIR / "login.html")
 
 @app.get("/chat")
 def serve_chat():
-    return FileResponse(os.path.join("static", "index.html"))
+    return FileResponse(STATIC_DIR / "index.html")
 
 # ----------------------------------------
 # Chat Route
@@ -231,7 +234,7 @@ async def generate_summary_api(language: str = "en", current_user: dict = Depend
     if not message_logs or len(message_logs) < 2:
         return {"summary": "No conversation found yet."}
     try:
-        from summary_agent import generate_summary
+        from app.agents.summary_agent import generate_summary
         summary_text = generate_summary(message_logs, language_name(language))
         summary_doc = {
             "user_email": current_user["email"],
@@ -250,7 +253,7 @@ async def generate_differential_diagnosis_api(language: str = "en", current_user
     if not message_logs or len(message_logs) < 2:
         return {"diagnosis": "⚠ Please have a conversation first."}
     try:
-        from differential_diagnosis import generate_differential_diagnosis
+        from app.agents.differential_diagnosis import generate_differential_diagnosis
         diagnosis_text = generate_differential_diagnosis(message_logs, language_name(language))
         diagnosis_doc = {
             "user_email": current_user["email"],

@@ -1,7 +1,9 @@
 # guideline_verifier.py
 import json, os
 
-GUIDELINE_PATH = "data/guidelines.json"
+from app.utils import PROJECT_ROOT
+
+GUIDELINE_PATH = PROJECT_ROOT / "data" / "guidelines.json"
 
 def load_guidelines():
     if not os.path.exists(GUIDELINE_PATH):

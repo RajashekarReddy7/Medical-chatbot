@@ -1,11 +1,16 @@
-import json, os, random, time
-from symptom_extractor import extract_structured
+"""Generate synthetic patients and simulated conversations (saved to data/vignettes.json).
 
-VIGNETTES_FILE = "data/vignettes.json"
+    python -m scripts.patient_simulator
+"""
+import json, os, random, time
+from app.agents.symptom_extractor import extract_structured
+from app.utils import PROJECT_ROOT
+
+VIGNETTES_FILE = PROJECT_ROOT / "data" / "vignettes.json"
 
 class PatientSimulator:
     def __init__(self):
-        os.makedirs("data", exist_ok=True)
+        os.makedirs(VIGNETTES_FILE.parent, exist_ok=True)
         # load existing vignettes if exist
         if os.path.exists(VIGNETTES_FILE):
             with open(VIGNETTES_FILE, "r", encoding="utf-8") as f:

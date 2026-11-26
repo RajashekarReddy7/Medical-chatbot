@@ -108,7 +108,7 @@ def main(argv=None) -> int:
     ap.add_argument("--kb", choices=["synthetic", "real"], default="synthetic")
     ap.add_argument("--judge", choices=["heuristic", "ollama"], default="heuristic")
     ap.add_argument("--cases", help="path to a cases JSON file")
-    ap.add_argument("--out", default="rag_eval_report.json")
+    ap.add_argument("--out", default=str(ROOT / "reports" / "rag_eval_report.json"))
     args = ap.parse_args(argv)
 
     if args.kb == "synthetic":
@@ -130,6 +130,7 @@ def main(argv=None) -> int:
     print("\nMetrics (software behaviour only, NOT clinical validation):")
     for k, v in metrics.items():
         print(f"  {k:<28} {fmt(v) if isinstance(v, tuple) or v is None else v}")
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps({"kb": args.kb, "judge": verifier.judge.name, "metrics": metrics, "cases": rows}, indent=2, default=list), encoding="utf-8")
     print(f"\nFull report written to {args.out}")
     return 0 if not metrics["errors"] else 1

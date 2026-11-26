@@ -105,8 +105,8 @@ ollama pull mistral
 # Start MongoDB (local or Atlas)
 # Default URL: mongodb://localhost:27017
 
-# Run FastAPI backend
-uvicorn main:app --reload
+# Run FastAPI backend (from the repository root)
+uvicorn app.main:app --reload
 
 
 # Navigate to frontend folder
@@ -117,6 +117,39 @@ npm install
 
 # Start frontend
 npm run dev
+```
+
+---
+
+## 📁 Project Structure
+
+```
+Medical-chatbot/
+├── app/                      FastAPI backend (run with: uvicorn app.main:app --reload)
+│   ├── main.py               API routes: auth, chat, summaries, diagnosis, guideline verification
+│   ├── utils.py              environment settings, language map, session logger
+│   ├── agents/               LLM-backed agents (call Ollama)
+│   │   ├── doctor_agent.py
+│   │   ├── symptom_extractor.py
+│   │   ├── summary_agent.py
+│   │   └── differential_diagnosis.py
+│   ├── triage/               rule-based logic (no LLM)
+│   │   ├── triage_engine.py        red flags and vital-sign thresholds
+│   │   └── guideline_verifier.py   triage upgrade from data/guidelines.json
+│   └── static/               legacy HTML pages served at / and /chat
+├── rag/                      guideline-verification RAG engine (see rag/README.md)
+├── scripts/                  command-line tools, run as: python -m scripts.<name>
+│   ├── download_guidelines.py, ingest_guidelines.py   build the guideline index
+│   ├── evaluate_rag.py, demo_rag.py                   evaluate / demo the verifier
+│   ├── patient_simulator.py                           generate synthetic patients
+│   └── check_ollama.py, check_pdf_loader.py           manual smoke checks
+├── tests/                    pytest suite (python -m pytest)
+├── front/                    React + Vite frontend
+├── data/                     guidelines.json, vignettes.json, reference PDF
+├── medical_guidelines/       sources.json (provenance) and pdfs/ (downloaded, not in git)
+├── requirements.txt, pytest.ini, .env.example
+└── (git-ignored, created locally) chroma_db/  logs/  reports/  venv*/
+```
 
 ---
 
