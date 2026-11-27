@@ -159,6 +159,13 @@ async function mock(rawPath, options) {
     return reply({ diagnosis: lines.join("\n") + "\n\n" + translate(L, "demo.dxNote") });
   }
 
+  if (path === "/api/generate_plan") {
+    if (convo.length < 2) return reply({ plan: "Please have a conversation first." });
+    const t = triage(allText(), L);
+    if (t.level === "Emergency") return reply({ plan: translate(L, "demo.em") });
+    return reply({ plan: `${t.reason}\n\n${translate(L, "demo.plan")}\n\n${translate(L, "demo.dxNote")}` });
+  }
+
   if (path === "/api/summaries") return reply({ history: saved().map(({ _id, summary_text, timestamp }) => ({ _id, summary_text, timestamp })) });
 
   if (path.startsWith("/api/summaries/")) {

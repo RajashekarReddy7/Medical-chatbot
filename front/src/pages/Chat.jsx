@@ -2,7 +2,7 @@ import { useState, useRef, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Home, FileText, Stethoscope, LogOut, X, Sun, Moon, Send, Plus, History, Mic, MicOff,
-  AlertTriangle, ShieldCheck, Siren, Menu, Loader2, Copy, Check, Download, PanelRight, Phone, Activity,
+  AlertTriangle, ShieldCheck, Siren, Menu, Loader2, Copy, Check, Download, PanelRight, Phone, Activity, ClipboardList,
 } from "lucide-react";
 import Brand from "../components/Brand";
 import RichText from "../components/RichText";
@@ -24,6 +24,13 @@ const TRIAGE = {
   normal: { cls: "routine", Icon: ShieldCheck, step: 1 },
 };
 const triageOf = (level) => TRIAGE[String(level || "").toLowerCase()] || TRIAGE.routine;
+
+/* Reports generated from the conversation: POST /api/generate_<kind> returns { <kind>: text }. */
+const REPORTS = {
+  summary: { Icon: FileText, title: "chat.caseSummary", button: "chat.summary", toast: "chat.savedToast" },
+  diagnosis: { Icon: Stethoscope, title: "chat.possible", button: "chat.diagnosis", toast: "chat.dxToast" },
+  plan: { Icon: ClipboardList, title: "chat.planTitle", button: "chat.plan", toast: "chat.planToast" },
+};
 
 const newSessionId = () => "sess-" + Math.random().toString(36).slice(2, 11);
 const time = (ts, lang) => new Date(ts).toLocaleTimeString(lang, { hour: "numeric", minute: "2-digit" });
@@ -75,14 +82,13 @@ function Message({ m }) {
 
   if (m.kind === "doctors") return <NearbyDoctors conditions={m.conditions} />;
 
-  if (m.kind === "summary" || m.kind === "diagnosis") {
-    const isSummary = m.kind === "summary";
-    const Icon = isSummary ? FileText : Stethoscope;
+  if (REPORTS[m.kind]) {
+    const { Icon, title } = REPORTS[m.kind];
     return (
       <div className="msg-row bot">
         <div className="avatar-spacer" />
         <div className="report">
-          <header><Icon size={17} /> {isSummary ? t("chat.caseSummary") : t("chat.possible")} <CopyButton text={m.text} /></header>
+          <header><Icon size={17} /> {t(title)} <CopyButton text={m.text} /></header>
           <div className="report-body"><RichText text={m.text} /></div>
         </div>
       </div>
@@ -287,7 +293,7 @@ export default function Chat() {
     }
     setBusyAction(kind);
     try {
-      const res = await api(`/api/generate_${kind}?language=${lang}`, { method: "POST" });
+      const res = await api(`/api/generate_${kind}?language=${lang}&session_id=${sessionId.current}`, { method: "POST" });
       if (!res.ok) throw new Error();
       const data = await res.json();
       add({ role: "bot", kind, text: data[kind] || "—" });
@@ -295,7 +301,7 @@ export default function Chat() {
         const conditions = parseConditions(data.diagnosis);
         if (conditions.length) add({ role: "bot", kind: "doctors", conditions });
       }
-      setToast(kind === "summary" ? t("chat.savedToast") : t("chat.dxToast"));
+      setToast(t(REPORTS[kind].toast));
       if (kind === "summary") loadHistory();
     } catch (err) {
       if (err.message !== "Session expired") {
@@ -420,14 +426,12 @@ export default function Chat() {
             </div>
           </div>
           <div className="topbar-actions">
-            <button className="btn" onClick={() => runReport("summary")} disabled={!!busyAction}>
-              {busyAction === "summary" ? <Loader2 size={16} className="spin" /> : <FileText size={16} />}
-              <span>{t("chat.summary")}</span>
-            </button>
-            <button className="btn" onClick={() => runReport("diagnosis")} disabled={!!busyAction}>
-              {busyAction === "diagnosis" ? <Loader2 size={16} className="spin" /> : <Stethoscope size={16} />}
-              <span>{t("chat.diagnosis")}</span>
-            </button>
+            {Object.entries(REPORTS).map(([kind, { Icon, button }]) => (
+              <button key={kind} className="btn" onClick={() => runReport(kind)} disabled={!!busyAction} title={t(button)}>
+                {busyAction === kind ? <Loader2 size={16} className="spin" /> : <Icon size={16} />}
+                <span>{t(button)}</span>
+              </button>
+            ))}
             <LanguageSwitcher />
             <button className="icon-btn" onClick={exportChat} aria-label={t("chat.download")} title={t("chat.download")}><Download size={17} /></button>
             <button className={`icon-btn insights-btn ${showInsights ? "active" : ""}`} onClick={() => setShowInsights((v) => !v)} aria-label={t("chat.insights")} title={t("chat.insights")}><PanelRight size={17} /></button>

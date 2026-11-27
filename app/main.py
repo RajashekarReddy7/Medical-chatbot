@@ -1,13 +1,14 @@
-import os, json, time, random, requests
+import os, json, time, random, requests, secrets
 from datetime import datetime, timedelta
 from pathlib import Path
+from bson import ObjectId
 from fastapi import FastAPI, Depends, HTTPException, status
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from passlib.context import CryptContext
 from jose import jwt, JWTError
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 import motor.motor_asyncio
 from dotenv import load_dotenv
 from fastapi.concurrency import run_in_threadpool
@@ -16,8 +17,12 @@ from fastapi.middleware.cors import CORSMiddleware
 # Import AI + utility modules
 from app.agents.doctor_agent import doctor_reply
 from app.agents.symptom_extractor import extract_structured
+from app.agents.summary_agent import generate_summary
+from app.agents.differential_diagnosis import generate_differential_diagnosis
+from app.agents.health_planner import generate_health_plan
+from app.agents.llm import LLMError
 from app.triage.triage_engine import evaluate_triage
-from app.triage.guideline_verifier import verify
+from app.triage.guideline_verifier import verify, mentioned_conditions
 from app.utils import log_session, language_name
 from rag.models import VerifyRequest
 
@@ -39,9 +44,6 @@ app.add_middleware(
 load_dotenv()
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
-SESSIONS = {}
-message_logs = []
-
 # ----------------------------------------
 # MongoDB Setup
 # ----------------------------------------
@@ -49,14 +51,20 @@ MONGO_URL = os.getenv("MONGO_URL", "mongodb://localhost:27017")
 client = motor.motor_asyncio.AsyncIOMotorClient(MONGO_URL)
 db = client["carecompanion"]
 users = db["users"]
+sessions = db["sessions"]  # one document per (user_email, session_id): the conversation so far
 summaries = db["summaries"]
 diagnoses = db["diagnoses"]
-health_plans = db["health_plans"]  # ✅ NEW COLLECTION
+health_plans = db["health_plans"]
 
 # ----------------------------------------
 # JWT & Password Hashing
 # ----------------------------------------
-SECRET_KEY = os.getenv("SECRET_KEY", "supersecret")
+SECRET_KEY = os.getenv("SECRET_KEY")
+if not SECRET_KEY:
+    # Never fall back to a key that is published in the source code: anyone could sign their own tokens.
+    SECRET_KEY = secrets.token_urlsafe(32)
+    print("WARNING: SECRET_KEY is not set, so a random key is used for this run. "
+          "Everyone is logged out when the server restarts. Set SECRET_KEY in .env to keep logins.")
 ALGORITHM = os.getenv("ALGORITHM", "HS256")
 ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", 60))
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
@@ -92,7 +100,7 @@ class User(BaseModel):
     password: str
 
 class ChatRequest(BaseModel):
-    session_id: str
+    session_id: str = Field(min_length=1, max_length=64, pattern=r"^[A-Za-z0-9_-]+$")  # also used in a log file name
     message: str
     language: str = "en"
     verify_guidelines: bool = False  # opt-in: check the doctor's advice against the indexed guidelines (slower)
@@ -132,32 +140,28 @@ def serve_chat():
 # ----------------------------------------
 @app.post("/api/chat")
 async def chat(req: ChatRequest, current_user: dict = Depends(get_current_user)):
-    global message_logs
     sid = req.session_id
+    session_key = {"user_email": current_user["email"], "session_id": sid}
 
-    if sid not in SESSIONS:
-        SESSIONS[sid] = []
-        message_logs.clear()
-
-    # Store patient message
-    user_message = {"role": "patient", "message": req.message}
-    SESSIONS[sid].append({"role": "user", "content": req.message})
-    message_logs.append(user_message)
+    # The conversation lives in MongoDB, per user and per session, so it survives a restart
+    # and one patient's messages can never end up in another patient's summary.
+    stored = await sessions.find_one(session_key)
+    history = list(stored["messages"]) if stored else []
+    history.append({"role": "user", "content": req.message})
 
     try:
-        result = await run_in_threadpool(doctor_reply, SESSIONS[sid], None, language_name(req.language))
+        result = await run_in_threadpool(doctor_reply, history, None, language_name(req.language))
         reply, severity_flag = result if isinstance(result, tuple) else (result, False)
     except Exception as e:
         print(f"❌ Doctor agent error: {e}")
         raise HTTPException(status_code=500, detail=f"Doctor agent error: {e}")
 
-    SESSIONS[sid].append({"role": "assistant", "content": reply})
-    message_logs.append({"role": "doctor", "message": reply})
+    history.append({"role": "assistant", "content": reply})
 
-    conv_text = "\n".join([f"{m['role']}: {m.get('content', '')}" for m in SESSIONS[sid]])
+    conv_text = "\n".join([f"{m['role']}: {m.get('content', '')}" for m in history])
     structured = await run_in_threadpool(extract_structured, conv_text)
     raw_triage = await run_in_threadpool(evaluate_triage, structured)
-    verified = verify(raw_triage, [])
+    verified = verify(raw_triage, mentioned_conditions(conv_text))
 
     triage_display = {
         "Emergency": {"color": "#e63946", "status": "🔴 Emergency — Immediate care required!"},
@@ -175,7 +179,12 @@ async def chat(req: ChatRequest, current_user: dict = Depends(get_current_user))
         "severity_flag": severity_flag
     }
 
-    log_session(sid, {"session": SESSIONS[sid], "structured": structured, "triage": triage_info, "ts": time.time()})
+    await sessions.update_one(
+        session_key,
+        {"$push": {"messages": {"$each": history[-2:]}},  # append only this turn; never rewrite the whole list
+         "$set": {"structured": structured, "triage": triage_info, "updated_at": datetime.utcnow()}},
+        upsert=True)
+    log_session(sid, {"session": history, "structured": structured, "triage": triage_info, "ts": time.time()})
     response = {"reply": reply, "triage": triage_info, "structured": structured}
     if req.verify_guidelines:
         # Never lets a verification problem break the chat: failures are reported inside the payload.
@@ -221,50 +230,84 @@ async def get_user_summaries(current_user: dict = Depends(get_current_user)):
 
 @app.get("/api/summaries/{summary_id}")
 async def get_single_summary(summary_id: str, current_user: dict = Depends(get_current_user)):
-    from bson import ObjectId
-    doc = await summaries.find_one({"_id": ObjectId(summary_id)})
+    # Filtering on user_email means another user's summary looks exactly like a missing one.
+    doc = None
+    if ObjectId.is_valid(summary_id):
+        doc = await summaries.find_one({"_id": ObjectId(summary_id), "user_email": current_user["email"]})
     if not doc:
         raise HTTPException(status_code=404, detail="Summary not found")
     doc["_id"] = str(doc["_id"])
     return doc
 
-@app.post("/api/generate_summary")
-async def generate_summary_api(language: str = "en", current_user: dict = Depends(get_current_user)):
-    global message_logs
-    if not message_logs or len(message_logs) < 2:
-        return {"summary": "No conversation found yet."}
+async def _session_for_report(email: str, session_id: str | None):
+    """The user's own session (the most recent one when no id is given), with its conversation in
+    the patient/doctor form the report agents and saved documents use. None if there is too little to report on."""
+    query = {"user_email": email}
+    if session_id:
+        query["session_id"] = session_id
+    doc = await sessions.find_one(query, sort=[("updated_at", -1)])
+    messages = (doc or {}).get("messages", [])
+    if len(messages) < 2:
+        return None
+    doc["conversation"] = [{"role": "patient" if m["role"] == "user" else "doctor", "message": m["content"]}
+                           for m in messages]
+    return doc
+
+async def _run_agent(agent, *args) -> str:
+    """Run a blocking report agent off the event loop. A model failure becomes a 503 and nothing is saved."""
     try:
-        from app.agents.summary_agent import generate_summary
-        summary_text = generate_summary(message_logs, language_name(language))
-        summary_doc = {
-            "user_email": current_user["email"],
-            "timestamp": datetime.utcnow(),
-            "summary_text": summary_text,
-            "conversation": message_logs
-        }
-        result = await summaries.insert_one(summary_doc)
-        return {"summary": summary_text, "saved": True, "id": str(result.inserted_id)}
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        return await run_in_threadpool(agent, *args)
+    except LLMError as e:
+        print(f"Report agent error: {e}")  # no patient data in logs
+        raise HTTPException(status_code=503, detail="The AI model is not available right now. Is Ollama running?")
+
+@app.post("/api/generate_summary")
+async def generate_summary_api(language: str = "en", session_id: str | None = None,
+                               current_user: dict = Depends(get_current_user)):
+    session = await _session_for_report(current_user["email"], session_id)
+    if not session:
+        return {"summary": "No conversation found yet."}
+    summary_text = await _run_agent(generate_summary, session["conversation"], language_name(language))
+    result = await summaries.insert_one({
+        "user_email": current_user["email"],
+        "timestamp": datetime.utcnow(),
+        "summary_text": summary_text,
+        "conversation": session["conversation"]
+    })
+    return {"summary": summary_text, "saved": True, "id": str(result.inserted_id)}
 
 @app.post("/api/generate_diagnosis")
-async def generate_differential_diagnosis_api(language: str = "en", current_user: dict = Depends(get_current_user)):
-    global message_logs
-    if not message_logs or len(message_logs) < 2:
+async def generate_differential_diagnosis_api(language: str = "en", session_id: str | None = None,
+                                              current_user: dict = Depends(get_current_user)):
+    session = await _session_for_report(current_user["email"], session_id)
+    if not session:
         return {"diagnosis": "⚠ Please have a conversation first."}
-    try:
-        from app.agents.differential_diagnosis import generate_differential_diagnosis
-        diagnosis_text = generate_differential_diagnosis(message_logs, language_name(language))
-        diagnosis_doc = {
-            "user_email": current_user["email"],
-            "timestamp": datetime.utcnow(),
-            "diagnosis_text": diagnosis_text,
-            "conversation": message_logs
-        }
-        await diagnoses.insert_one(diagnosis_doc)
-        return {"diagnosis": diagnosis_text, "saved": True}
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    diagnosis_text = await _run_agent(generate_differential_diagnosis, session["conversation"], language_name(language))
+    await diagnoses.insert_one({
+        "user_email": current_user["email"],
+        "timestamp": datetime.utcnow(),
+        "diagnosis_text": diagnosis_text,
+        "conversation": session["conversation"]
+    })
+    return {"diagnosis": diagnosis_text, "saved": True}
+
+@app.post("/api/generate_plan")
+async def generate_health_plan_api(language: str = "en", session_id: str | None = None,
+                                   current_user: dict = Depends(get_current_user)):
+    """Personal health plan for one consultation. The stored triage level steers how urgent the plan is."""
+    session = await _session_for_report(current_user["email"], session_id)
+    if not session:
+        return {"plan": "⚠ Please have a conversation first."}
+    triage_level = (session.get("triage") or {}).get("level")
+    plan_text = await _run_agent(generate_health_plan, session["conversation"], language_name(language), triage_level)
+    await health_plans.insert_one({
+        "user_email": current_user["email"],
+        "timestamp": datetime.utcnow(),
+        "plan_text": plan_text,
+        "triage_level": triage_level,
+        "conversation": session["conversation"]
+    })
+    return {"plan": plan_text, "saved": True}
 
 # ----------------------------------------
 

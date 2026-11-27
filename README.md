@@ -104,6 +104,10 @@ ollama pull mistral
 
 # Start MongoDB (local or Atlas)
 # Default URL: mongodb://localhost:27017
+# Conversations are stored per user and per session in the "sessions" collection.
+
+# Copy .env.example to .env and set SECRET_KEY (signs login tokens).
+# Without it a random key is used and every server restart logs everyone out.
 
 # Run FastAPI backend (from the repository root)
 uvicorn app.main:app --reload
@@ -126,13 +130,15 @@ npm run dev
 ```
 Medical-chatbot/
 ├── app/                      FastAPI backend (run with: uvicorn app.main:app --reload)
-│   ├── main.py               API routes: auth, chat, summaries, diagnosis, guideline verification
+│   ├── main.py               API routes: auth, chat, summaries, diagnosis, health plan, guideline verification
 │   ├── utils.py              environment settings, language map, session logger
 │   ├── agents/               LLM-backed agents (call Ollama)
 │   │   ├── doctor_agent.py
 │   │   ├── symptom_extractor.py
 │   │   ├── summary_agent.py
-│   │   └── differential_diagnosis.py
+│   │   ├── differential_diagnosis.py
+│   │   ├── health_planner.py
+│   │   └── llm.py            shared Ollama call for the three report agents
 │   ├── triage/               rule-based logic (no LLM)
 │   │   ├── triage_engine.py        red flags and vital-sign thresholds
 │   │   └── guideline_verifier.py   triage upgrade from data/guidelines.json

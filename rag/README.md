@@ -52,7 +52,7 @@ rag/models.py         Pydantic models (request, response, LLM output)
 rag/config.py         every setting, from environment variables (.env.example)
 scripts/              download_guidelines, ingest_guidelines, evaluate_rag (report goes to reports/), demo_rag
 medical_guidelines/   sources.json (provenance) and pdfs/ (downloaded, not in git)
-tests/                66 tests with synthetic data
+tests/                77 tests with synthetic data (66 for this module, 11 for the chat API and triage rules)
 ```
 
 ## Setup
@@ -162,7 +162,7 @@ With Ollama stopped and the default judge, the same request returns `insufficien
 ## Tests and evaluation
 
 ```bash
-python -m pytest                                  # 66 tests, synthetic PDFs, no network/Ollama needed
+python -m pytest                                  # 77 tests, synthetic PDFs, no network/Ollama/MongoDB needed
 python -m scripts.evaluate_rag                    # synthetic KB, heuristic judge
 python -m scripts.evaluate_rag --kb real          # your real index (run ingest first)
 python -m scripts.evaluate_rag --kb real --judge ollama

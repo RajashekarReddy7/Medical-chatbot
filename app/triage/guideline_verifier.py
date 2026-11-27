@@ -30,6 +30,16 @@ def verify(triage_result, top_diagnoses=[]):
                 return {"level": recommended, 
                         "reason": f"Upgraded per guideline for {d}: {doc.get('note','')}"}
     return triage_result
+
+
+def mentioned_conditions(text):
+    """Conditions from data/guidelines.json that are named in the text (used as verify()'s diagnoses).
+
+    This is a plain substring match, so "I don't think it is pneumonia" also counts. That errs
+    towards a higher triage level, never a lower one.
+    """
+    text = (text or "").lower()
+    return [name for name in GUIDELINES if name in text]
 # guideline_verifier.py
 # from langchain_community.document_loaders import PyPDFLoader
 # from langchain.text_splitter import RecursiveCharacterTextSplitter

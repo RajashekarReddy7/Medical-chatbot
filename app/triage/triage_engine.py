@@ -1,4 +1,31 @@
 # triage_engine.py
+import re
+
+_NUMBER = re.compile(r"\d+(?:\.\d+)?")
+
+
+def _number(value):
+    """First number in a vital-sign value: 80, "80 bpm" and "120/80" all work. 0 when there is none."""
+    m = _NUMBER.search(str(value or ""))
+    return float(m.group(0)) if m else 0.0
+
+
+def _read_vitals(vitals):
+    """Return (heart rate, systolic blood pressure, temperature in °C); 0 means not reported.
+
+    The symptom extractor reports blood pressure as "bp": "120/80", so the systolic value is the
+    first number of that string when no separate "sbp" is given.
+    """
+    if not isinstance(vitals, dict):
+        return 0.0, 0.0, 0.0
+    v = {str(k).lower(): val for k, val in vitals.items()}
+    hr = _number(v.get("hr") or v.get("heart_rate") or v.get("pulse"))
+    sbp = _number(v.get("sbp") or v.get("systolic") or v.get("bp") or v.get("blood_pressure"))
+    temp = _number(v.get("temp") or v.get("temperature"))
+    if temp > 45:  # no body temperature is above 45 °C, so the value is in Fahrenheit
+        temp = (temp - 32) * 5 / 9
+    return hr, sbp, temp
+
 
 # Shared with rag/safety.py so the guideline verifier reuses (never re-invents) these red flags.
 RED_FLAG_KEYWORDS = [
@@ -37,12 +64,7 @@ def evaluate_triage(struct):
     # -------------------------
     # 🧭 Vital sign thresholds
     # -------------------------
-    try:
-        hr = int(vitals.get("hr") or 0)
-        sbp = int(vitals.get("sbp") or 0)
-        temp = float(vitals.get("temp") or 0)
-    except:
-        hr, sbp, temp = 0, 0, 0.0
+    hr, sbp, temp = _read_vitals(vitals)
 
     if hr and hr > 130:
         return {"level": "Emergency", "reason": "⚠️ Very high heart rate (>130 bpm) — possible tachycardia."}

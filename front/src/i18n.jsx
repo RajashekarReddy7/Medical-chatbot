@@ -50,6 +50,7 @@ const en = {
   "chat.errSend": "Sorry, I couldn't process that. Please try again.", "chat.errGen": "Failed to generate the report. Please try again.",
   "chat.describeFirst": "Describe your symptoms first, then generate a report.",
   "chat.savedToast": "Summary saved to your history", "chat.dxToast": "Diagnosis generated",
+  "chat.plan": "Health plan", "chat.planTitle": "Your health plan", "chat.planToast": "Health plan ready",
   "chat.nothing": "Nothing to export yet.", "chat.micErr": "Microphone unavailable. Check browser permissions.",
   "chat.you": "You", "chat.copy": "Copy",
   "ins.urgency": "Urgency", "ins.waiting": "Waiting for your symptoms…", "ins.details": "Reported details",
@@ -84,6 +85,7 @@ const en = {
   "demo.complaint": "Chief complaint", "demo.onset": "Onset", "demo.sevl": "Reported severity", "demo.assoc": "Associated symptoms", "demo.tri": "Triage level",
   "demo.notSpec": "Not specified", "demo.noneRep": "None reported", "demo.dxNote": "This is not a diagnosis. Please confirm with a clinician.",
   "demo.rank0": "Most likely", "demo.rank1": "Possible", "demo.rank2": "Less likely",
+  "demo.plan": "1. **Rest and fluids** — sleep well and drink water regularly.\n2. **Eat light, regular meals** — avoid alcohol and smoking while you recover.\n3. **Track your symptoms** — note any changes, and check your temperature if you feel feverish.\n4. **Get help early** — see a clinician if symptoms get worse, new ones appear, or you are not improving in 2–3 days.",
 };
 
 const hi = {
@@ -116,6 +118,7 @@ const hi = {
   "chat.voice": "आवाज़ से लिखें", "chat.send": "संदेश भेजें", "chat.triage": "ट्राइएज आकलन", "chat.caseSummary": "केस सारांश", "chat.possible": "संभावित निदान",
   "chat.errSend": "क्षमा करें, मैं इसे प्रोसेस नहीं कर सका। कृपया पुनः प्रयास करें।", "chat.errGen": "रिपोर्ट बनाने में विफल। कृपया पुनः प्रयास करें।",
   "chat.describeFirst": "पहले अपने लक्षण बताएं, फिर रिपोर्ट बनाएं।", "chat.savedToast": "सारांश आपके इतिहास में सहेजा गया", "chat.dxToast": "निदान तैयार हुआ",
+  "chat.plan": "स्वास्थ्य योजना", "chat.planTitle": "आपकी स्वास्थ्य योजना", "chat.planToast": "स्वास्थ्य योजना तैयार है",
   "chat.nothing": "अभी निर्यात के लिए कुछ नहीं है।", "chat.micErr": "माइक्रोफ़ोन उपलब्ध नहीं। ब्राउज़र अनुमतियाँ जाँचें।", "chat.you": "आप", "chat.copy": "कॉपी",
   "ins.urgency": "गंभीरता", "ins.waiting": "आपके लक्षणों की प्रतीक्षा…", "ins.details": "बताए गए विवरण", "ins.complaint": "मुख्य शिकायत", "ins.started": "शुरुआत", "ins.severity": "तीव्रता",
   "ins.symptoms": "पहचाने गए लक्षण", "ins.noneYet": "अभी कोई नहीं", "ins.msgs": "{n} संदेश भेजे", "ins.demo": "डेमो मोड",
@@ -141,6 +144,7 @@ const hi = {
   "demo.rRo": "कोई गंभीर चेतावनी लक्षण नहीं मिला। निगरानी रखें और बना रहे तो सामान्य अपॉइंटमेंट लें।",
   "demo.complaint": "मुख्य शिकायत", "demo.onset": "शुरुआत", "demo.sevl": "बताई गई तीव्रता", "demo.assoc": "साथ के लक्षण", "demo.tri": "ट्राइएज स्तर", "demo.notSpec": "निर्दिष्ट नहीं", "demo.noneRep": "कोई नहीं बताया",
   "demo.dxNote": "यह निदान नहीं है। कृपया डॉक्टर से पुष्टि करें।", "demo.rank0": "सबसे संभावित", "demo.rank1": "संभव", "demo.rank2": "कम संभावित",
+  "demo.plan": "1. **आराम और तरल पदार्थ** — अच्छी नींद लें और नियमित रूप से पानी पिएं।\n2. **हल्का, नियमित भोजन करें** — ठीक होने तक शराब और धूम्रपान से बचें।\n3. **अपने लक्षणों पर नज़र रखें** — कोई भी बदलाव नोट करें, और बुखार लगे तो तापमान जाँचें।\n4. **जल्दी मदद लें** — लक्षण बिगड़ें, नए लक्षण आएं, या 2–3 दिन में सुधार न हो तो डॉक्टर को दिखाएं।",
 };
 
 const te = {
@@ -173,6 +177,7 @@ const te = {
   "chat.voice": "వాయిస్ ఇన్‌పుట్", "chat.send": "సందేశం పంపండి", "chat.triage": "ట్రయేజ్ అంచనా", "chat.caseSummary": "కేస్ సారాంశం", "chat.possible": "సంభావ్య నిర్ధారణలు",
   "chat.errSend": "క్షమించండి, దీన్ని ప్రాసెస్ చేయలేకపోయాను. దయచేసి మళ్ళీ ప్రయత్నించండి.", "chat.errGen": "నివేదిక సృష్టించడం విఫలమైంది. దయచేసి మళ్ళీ ప్రయత్నించండి.",
   "chat.describeFirst": "ముందు మీ లక్షణాలను వివరించండి, ఆ తర్వాత నివేదిక సృష్టించండి.", "chat.savedToast": "సారాంశం మీ చరిత్రలో సేవ్ చేయబడింది", "chat.dxToast": "నిర్ధారణ సిద్ధమైంది",
+  "chat.plan": "ఆరోగ్య ప్రణాళిక", "chat.planTitle": "మీ ఆరోగ్య ప్రణాళిక", "chat.planToast": "ఆరోగ్య ప్రణాళిక సిద్ధంగా ఉంది",
   "chat.nothing": "ఇంకా ఎగుమతి చేయడానికి ఏమీ లేదు.", "chat.micErr": "మైక్రోఫోన్ అందుబాటులో లేదు. బ్రౌజర్ అనుమతులు తనిఖీ చేయండి.", "chat.you": "మీరు", "chat.copy": "కాపీ",
   "ins.urgency": "తీవ్రత", "ins.waiting": "మీ లక్షణాల కోసం ఎదురుచూస్తున్నాను…", "ins.details": "తెలిపిన వివరాలు", "ins.complaint": "ప్రధాన ఫిర్యాదు", "ins.started": "మొదలైంది", "ins.severity": "తీవ్రత స్థాయి",
   "ins.symptoms": "గుర్తించిన లక్షణాలు", "ins.noneYet": "ఇంకా లేవు", "ins.msgs": "{n} సందేశాలు పంపారు", "ins.demo": "డెమో మోడ్",
@@ -198,6 +203,7 @@ const te = {
   "demo.rRo": "ప్రమాద సూచక లక్షణాలు కనిపించలేదు. గమనిస్తూ ఉండండి, కొనసాగితే సాధారణ అపాయింట్‌మెంట్ తీసుకోండి.",
   "demo.complaint": "ప్రధాన ఫిర్యాదు", "demo.onset": "మొదలైంది", "demo.sevl": "తెలిపిన తీవ్రత", "demo.assoc": "అనుబంధ లక్షణాలు", "demo.tri": "ట్రయేజ్ స్థాయి", "demo.notSpec": "పేర్కొనలేదు", "demo.noneRep": "ఏవీ తెలపలేదు",
   "demo.dxNote": "ఇది నిర్ధారణ కాదు. దయచేసి డాక్టర్‌తో నిర్ధారించుకోండి.", "demo.rank0": "అత్యంత సంభావ్యం", "demo.rank1": "సాధ్యం", "demo.rank2": "తక్కువ సంభావ్యం",
+  "demo.plan": "1. **విశ్రాంతి మరియు ద్రవాలు** — బాగా నిద్రపోండి, క్రమం తప్పకుండా నీళ్లు తాగండి.\n2. **తేలికైన, క్రమమైన భోజనం చేయండి** — కోలుకునే వరకు మద్యం, ధూమపానం మానండి.\n3. **మీ లక్షణాలను గమనించండి** — ఏవైనా మార్పులు నమోదు చేయండి, జ్వరంగా అనిపిస్తే ఉష్ణోగ్రత చూసుకోండి.\n4. **త్వరగా సహాయం పొందండి** — లక్షణాలు తీవ్రమైతే, కొత్తవి వస్తే, లేదా 2–3 రోజుల్లో మెరుగుపడకపోతే డాక్టర్‌ను కలవండి.",
 };
 
 const DICTS = { en, hi, te };
