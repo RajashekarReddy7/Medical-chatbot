@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/></marker></defs>
+<rect width="1600" height="1200" fill="#FFFFFF"/>
+<text x="60" y="52" font-size="28" font-weight="700" fill="#1F2937" text-anchor="start">Care Companion: how one consultation works</text>
+<text x="60" y="82" font-size="16" font-weight="400" fill="#4B5563" text-anchor="start">From the patient&#x27;s first message to the reports</text>
+<rect x="60" y="110" width="360" height="105" rx="10" fill="#E8F1FD" stroke="#2F6FDE" stroke-width="2"/>
+<rect x="72" y="120" width="56" height="18" rx="9" fill="#2F6FDE"/>
+<text x="99.8" y="133" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">SCREEN</text>
+<text x="74" y="162" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">1  Sign in</text>
+<text x="74" y="185" font-size="14" font-weight="400" fill="#4B5563" text-anchor="start">Own account, or the demo account</text>
+<rect x="500" y="110" width="470" height="105" rx="10" fill="#E8F1FD" stroke="#2F6FDE" stroke-width="2"/>
+<rect x="512" y="120" width="56" height="18" rx="9" fill="#2F6FDE"/>
+<text x="539.8" y="133" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">SCREEN</text>
+<text x="514" y="162" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">2  Describe symptoms</text>
+<text x="514" y="185" font-size="14" font-weight="400" fill="#4B5563" text-anchor="start">Type or speak, in English, Hindi or Telugu</text>
+<path d="M420,162 L498,162" fill="none" stroke="#6B7280" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M735,215 L735,268" fill="none" stroke="#6B7280" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="60" y="270" width="1480" height="290" rx="14" fill="#FAFBFC" stroke="#C9CED6" stroke-width="1.5"/>
+<text x="80" y="300" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">3  What the backend does with every message</text>
+<rect x="85" y="320" width="215" height="165" rx="10" fill="#FFF3E0" stroke="#D98314" stroke-width="2"/>
+<rect x="97" y="330" width="89" height="18" rx="9" fill="#D98314"/>
+<text x="141.3" y="343" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">STORED DATA</text>
+<text x="99" y="372" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">Load history</text>
+<text x="99" y="395" font-size="14" font-weight="400" fill="#4B5563" text-anchor="start">This patient&#x27;s own</text>
+<text x="99" y="414" font-size="14" font-weight="400" fill="#4B5563" text-anchor="start">conversation, from</text>
+<text x="99" y="433" font-size="14" font-weight="400" fill="#4B5563" text-anchor="start">MongoDB</text>
+<rect x="328" y="320" width="215" height="165" rx="10" fill="#F1EAFE" stroke="#7C4DDB" stroke-width="2"/>
+<rect x="340" y="330" width="69" height="18" rx="9" fill="#7C4DDB"/>
+<text x="374.4" y="343" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">AI MODEL</text>
+<text x="342" y="372" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">Doctor replies</text>
+<text x="342" y="395" font-size="14" font-weight="400" fill="#4B5563" text-anchor="start">Reads the whole chat,</text>
+<text x="342" y="414" font-size="14" font-weight="400" fill="#4B5563" text-anchor="start">then asks or advises</text>
+<text x="342" y="433" font-size="14" font-weight="400" fill="#4B5563" text-anchor="start">(at most 4 sentences)</text>
+<path d="M300,402 L326,402" fill="none" stroke="#6B7280" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="571" y="320" width="215" height="165" rx="10" fill="#F1EAFE" stroke="#7C4DDB" stroke-width="2"/>
+<rect x="583" y="330" width="69" height="18" rx="9" fill="#7C4DDB"/>
+<text x="617.4" y="343" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">AI MODEL</text>
+<text x="585" y="372" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">Extract facts</text>
+<text x="585" y="395" font-size="14" font-weight="400" fill="#4B5563" text-anchor="start">Complaint, onset,</text>
+<text x="585" y="414" font-size="14" font-weight="400" fill="#4B5563" text-anchor="start">severity, symptoms,</text>
+<text x="585" y="433" font-size="14" font-weight="400" fill="#4B5563" text-anchor="start">vital signs</text>
+<path d="M543,402 L569,402" fill="none" stroke="#6B7280" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="814" y="320" width="215" height="165" rx="10" fill="#E6F6EC" stroke="#2E9B57" stroke-width="2"/>
+<rect x="826" y="330" width="89" height="18" rx="9" fill="#2E9B57"/>
+<text x="870.3" y="343" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">FIXED RULES</text>
+<text x="828" y="372" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">Decide urgency</text>
+<text x="828" y="395" font-size="14" font-weight="400" fill="#4B5563" text-anchor="start">Red flags and vital</text>
+<text x="828" y="414" font-size="14" font-weight="400" fill="#4B5563" text-anchor="start">limits. The AI has</text>
+<text x="828" y="433" font-size="14" font-weight="400" fill="#4B5563" text-anchor="start">no say in this step.</text>
+<path d="M786,402 L812,402" fill="none" stroke="#6B7280" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="1057" y="320" width="215" height="165" rx="10" fill="#FFF3E0" stroke="#D98314" stroke-width="2"/>
+<rect x="1069" y="330" width="89" height="18" rx="9" fill="#D98314"/>
+<text x="1113.3" y="343" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">STORED DATA</text>
+<text x="1071" y="372" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">Save the turn</text>
+<text x="1071" y="395" font-size="14" font-weight="400" fill="#4B5563" text-anchor="start">Message, reply and</text>
+<text x="1071" y="414" font-size="14" font-weight="400" fill="#4B5563" text-anchor="start">urgency level, to</text>
+<text x="1071" y="433" font-size="14" font-weight="400" fill="#4B5563" text-anchor="start">MongoDB</text>
+<path d="M1029,402 L1055,402" fill="none" stroke="#6B7280" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="1300" y="320" width="215" height="165" rx="10" fill="#E3F4F4" stroke="#1F8A8A" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="1312" y="330" width="82" height="18" rx="9" fill="#1F8A8A"/>
+<text x="1353.0" y="343" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">AI + RULES</text>
+<text x="1314" y="372" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">Check advice</text>
+<text x="1314" y="395" font-size="14" font-weight="400" fill="#4B5563" text-anchor="start">Optional. Compare</text>
+<text x="1314" y="414" font-size="14" font-weight="400" fill="#4B5563" text-anchor="start">with NICE guidelines,</text>
+<text x="1314" y="433" font-size="14" font-weight="400" fill="#4B5563" text-anchor="start">attach citations.</text>
+<path d="M1272,402 L1298,402" fill="none" stroke="#6B7280" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+<text x="85" y="528" font-size="13" font-weight="400" fill="#4B5563" text-anchor="start">The two AI steps and the optional check call the local Mistral model. Deciding urgency is plain code.</text>
+<path d="M320,560 L320,618" fill="none" stroke="#6B7280" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="60" y="620" width="520" height="115" rx="10" fill="#E8F1FD" stroke="#2F6FDE" stroke-width="2"/>
+<rect x="72" y="630" width="56" height="18" rx="9" fill="#2F6FDE"/>
+<text x="99.8" y="643" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">SCREEN</text>
+<text x="74" y="672" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">4  Patient sees the answer</text>
+<text x="74" y="695" font-size="14" font-weight="400" fill="#4B5563" text-anchor="start">The doctor&#x27;s reply, the urgency level with its reason,</text>
+<text x="74" y="714" font-size="14" font-weight="400" fill="#4B5563" text-anchor="start">and the details picked up so far</text>
+<path d="M580,677 L628,677" fill="none" stroke="#6B7280" stroke-width="2" marker-end="url(#arr)"/>
+<polygon points="740,622 850,677 740,732 630,677" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<text x="740" y="683" font-size="16" font-weight="700" fill="#1F2937" text-anchor="middle">Emergency?</text>
+<path d="M850,677 L928,677" fill="none" stroke="#6B7280" stroke-width="2" marker-end="url(#arr)"/>
+<text x="889" y="667" font-size="13" font-weight="600" fill="#4B5563" text-anchor="middle">Yes</text>
+<rect x="930" y="620" width="470" height="115" rx="10" fill="#FDECEC" stroke="#D64545" stroke-width="2"/>
+<rect x="942" y="630" width="49" height="18" rx="9" fill="#D64545"/>
+<text x="966.5" y="643" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">ALERT</text>
+<text x="944" y="672" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">Red banner on screen</text>
+<text x="944" y="695" font-size="14" font-weight="400" fill="#4B5563" text-anchor="start">“Call your local emergency number now”</text>
+<path d="M740,732 L740,768 L1570,768 L1570,162 L972,162" fill="none" stroke="#6B7280" stroke-width="2" marker-end="url(#arr)"/>
+<text x="752" y="754" font-size="13" font-weight="600" fill="#4B5563" text-anchor="start">No</text>
+<text x="1270" y="152" font-size="13" font-weight="600" fill="#4B5563" text-anchor="middle">patient keeps chatting</text>
+<path d="M320,735 L320,818" fill="none" stroke="#6B7280" stroke-width="2" marker-end="url(#arr)"/>
+<text x="332" y="800" font-size="13" font-weight="600" fill="#4B5563" text-anchor="start">when ready</text>
+<rect x="60" y="820" width="1480" height="300" rx="14" fill="#FAFBFC" stroke="#C9CED6" stroke-width="1.5"/>
+<text x="80" y="850" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">5  One click each, when the patient is ready</text>
+<rect x="90" y="868" width="330" height="105" rx="10" fill="#F1EAFE" stroke="#7C4DDB" stroke-width="2"/>
+<rect x="102" y="878" width="69" height="18" rx="9" fill="#7C4DDB"/>
+<text x="136.4" y="891" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">AI MODEL</text>
+<text x="104" y="920" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">Case summary</text>
+<text x="104" y="943" font-size="14" font-weight="400" fill="#4B5563" text-anchor="start">Symptoms, likely causes, next steps</text>
+<path d="M420,920 L468,920" fill="none" stroke="#6B7280" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="470" y="868" width="330" height="105" rx="10" fill="#FFF3E0" stroke="#D98314" stroke-width="2"/>
+<rect x="482" y="878" width="89" height="18" rx="9" fill="#D98314"/>
+<text x="526.3" y="891" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">STORED DATA</text>
+<text x="484" y="920" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">Saved to history</text>
+<text x="484" y="943" font-size="14" font-weight="400" fill="#4B5563" text-anchor="start">Reopen it, or show it to a doctor</text>
+<rect x="870" y="868" width="330" height="105" rx="10" fill="#F1EAFE" stroke="#7C4DDB" stroke-width="2"/>
+<rect x="882" y="878" width="69" height="18" rx="9" fill="#7C4DDB"/>
+<text x="916.4" y="891" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">AI MODEL</text>
+<text x="884" y="920" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">Health plan</text>
+<text x="884" y="943" font-size="14" font-weight="400" fill="#4B5563" text-anchor="start">Self-care, habits, warning signs</text>
+<path d="M1200,920 L1228,920" fill="none" stroke="#6B7280" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="1230" y="868" width="285" height="105" rx="10" fill="#FFF3E0" stroke="#D98314" stroke-width="2"/>
+<rect x="1242" y="878" width="89" height="18" rx="9" fill="#D98314"/>
+<text x="1286.3" y="891" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">STORED DATA</text>
+<text x="1244" y="920" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">Saved with urgency</text>
+<text x="1244" y="943" font-size="14" font-weight="400" fill="#4B5563" text-anchor="start">Urgent cases: see a doctor first</text>
+<rect x="90" y="993" width="330" height="105" rx="10" fill="#F1EAFE" stroke="#7C4DDB" stroke-width="2"/>
+<rect x="102" y="1003" width="69" height="18" rx="9" fill="#7C4DDB"/>
+<text x="136.4" y="1016" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">AI MODEL</text>
+<text x="104" y="1045" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">Possible conditions</text>
+<text x="104" y="1068" font-size="14" font-weight="400" fill="#4B5563" text-anchor="start">Top 5, most likely first</text>
+<path d="M420,1045 L468,1045" fill="none" stroke="#6B7280" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="470" y="993" width="330" height="105" rx="10" fill="#E8F1FD" stroke="#2F6FDE" stroke-width="2"/>
+<rect x="482" y="1003" width="56" height="18" rx="9" fill="#2F6FDE"/>
+<text x="509.8" y="1016" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">SCREEN</text>
+<text x="484" y="1045" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">Matching specialist</text>
+<text x="484" y="1068" font-size="14" font-weight="400" fill="#4B5563" text-anchor="start">e.g. chest pain → cardiologist</text>
+<path d="M800,1045 L868,1045" fill="none" stroke="#6B7280" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="870" y="993" width="330" height="105" rx="10" fill="#F1F3F5" stroke="#6B7280" stroke-width="2"/>
+<rect x="882" y="1003" width="115" height="18" rx="9" fill="#6B7280"/>
+<text x="939.5" y="1016" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">OUTSIDE SERVICE</text>
+<text x="884" y="1045" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">Clinics near you</text>
+<text x="884" y="1068" font-size="14" font-weight="400" fill="#4B5563" text-anchor="start">Shown on Google Maps</text>
+<rect x="60" y="1147" width="18" height="18" rx="4" fill="#E8F1FD" stroke="#2F6FDE" stroke-width="2"/>
+<text x="86" y="1161" font-size="13.5" font-weight="400" fill="#4B5563" text-anchor="start">What the patient sees</text>
+<rect x="271.20000000000005" y="1147" width="18" height="18" rx="4" fill="#F1EAFE" stroke="#7C4DDB" stroke-width="2"/>
+<text x="297.20000000000005" y="1161" font-size="13.5" font-weight="400" fill="#4B5563" text-anchor="start">Written by the AI model</text>
+<rect x="496.80000000000007" y="1147" width="18" height="18" rx="4" fill="#E6F6EC" stroke="#2E9B57" stroke-width="2"/>
+<text x="522.8000000000001" y="1161" font-size="13.5" font-weight="400" fill="#4B5563" text-anchor="start">Fixed rules, no AI</text>
+<rect x="686.4000000000001" y="1147" width="18" height="18" rx="4" fill="#E3F4F4" stroke="#1F8A8A" stroke-width="2"/>
+<text x="712.4000000000001" y="1161" font-size="13.5" font-weight="400" fill="#4B5563" text-anchor="start">AI output checked by rules</text>
+<rect x="933.6000000000001" y="1147" width="18" height="18" rx="4" fill="#FFF3E0" stroke="#D98314" stroke-width="2"/>
+<text x="959.6000000000001" y="1161" font-size="13.5" font-weight="400" fill="#4B5563" text-anchor="start">Stored data</text>
+<rect x="1072.8000000000002" y="1147" width="18" height="18" rx="4" fill="#F1F3F5" stroke="#6B7280" stroke-width="2"/>
+<text x="1098.8000000000002" y="1161" font-size="13.5" font-weight="400" fill="#4B5563" text-anchor="start">Outside service</text>
+</svg>
